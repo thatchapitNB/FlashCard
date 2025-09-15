@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HSK 1 Flashcards (中‑泰)</title>
+  <meta name="description" content="Flashcards ภาษาจีน HSK1: อักษรจีน, พินอิน, ความหมายไทย, ประเภทคำ" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a33;
+      --muted: #91a0b6;
+      --fg: #e6edf6;
+      --accent: #6ee7b7;
+      --accent2: #60a5fa;
+      --danger: #f87171;
+      --shadow: 0 10px 30px rgba(0,0,0,.4);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", Inter, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(1200px 800px at 70% -10%, #1b254a 0%, var(--bg) 40%);
+      color: var(--fg);
+      display: grid; place-items: center; padding: 24px;
+    }
+    .wrap { width: min(1100px, 100%); }
+    header { display:flex; gap:16px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .title { font-weight: 800; letter-spacing: .3px; font-size: clamp(18px, 2vw, 20px); color: var(--fg); }
+    .title small { display:block; color: var(--muted); font-weight: 500; }
+    .controls { display:flex; flex-wrap: wrap; gap: 10px; align-items:center; justify-content:flex-end; }
+    .btn, select {
+      background: #0e1530; color: var(--fg); border: 1px solid #2a355d; padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: .2s transform, .2s background, .2s border-color; font-weight: 600;
+    }
+    .btn:hover { transform: translateY(-1px); background:#111a3a; border-color:#3a4b82 }
+    .btn:active { transform: translateY(0) scale(.98) }
+    select { padding-right: 32px; }
+
+    .grid { display:grid; grid-template-columns: 1fr 340px; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, #152044 0%, #0f1836 100%);
+      border: 1px solid #27346a; border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 26px; min-height: 380px; display:grid; grid-template-rows: auto 1fr auto; gap: 16px;
+    }
+    .chipbar { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }
+    .chip { font-size: 12px; border: 1px solid #2f3f74; color:#c6d4f5; padding: 6px 10px; border-radius: 999px; }
+
+    .hanzi { font-size: clamp(56px, 8vw, 100px); line-height: 1; font-weight: 800; letter-spacing: 1px; text-align:center; margin: 10px 0; }
+    .pinyin { text-align:center; color: var(--accent); font-weight: 700; font-size: clamp(18px, 2.4vw, 24px); }
+    .meaning { text-align:center; color:#d7e1ff; font-weight: 600; font-size: clamp(18px, 2.4vw, 24px); }
+
+    .toolbar { display:flex; gap: 10px; align-items:center; justify-content:center; margin-top: 6px; flex-wrap: wrap; }
+    .btn-main { background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%); color:#0b1020; border:none; }
+    .btn-ghost { background: transparent; border-color:#3a4b82; }
+
+    .side {
+      background: linear-gradient(180deg, #10183a 0%, #0b1230 100%);
+      border: 1px solid #223067; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+    }
+    .side h3 { margin: 4px 0 10px; font-size: 16px; color:#cfe3ff }
+    .list { max-height: 480px; overflow:auto; display:grid; gap: 6px; }
+    .item { display:flex; justify-content:space-between; gap:10px; align-items:center; background:#0e1530; border:1px solid #233163; border-radius: 12px; padding: 10px 12px; cursor:pointer; }
+    .item:hover { background:#10183a }
+    .small-zh { font-weight: 800; font-size: 18px; }
+    .small-py { color: var(--muted); font-weight: 700; }
+    .small-th { color: #cfe3ff; }
+
+    .footer { color: var(--muted); font-size: 12px; text-align:center; margin-top: 8px; }
+    .kbd { border:1px solid #344273; background:#0c132c; padding:2px 6px; border-radius:6px; font-size:11px; }
+
+    .hidden { display:none; }
+    .badge { border:1px solid #36508c; padding:4px 8px; border-radius:8px; color:#a7c0ff; font-size:12px; }
+    .progress { height: 6px; background: #0f1531; border:1px solid #2a3869; border-radius: 999px; overflow:hidden; }
+    .bar { height:100%; width:0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">HSK 1 Flashcards — 中‑ไทย
+        <small>พินอิน • ความหมายไทย • อักษรจีน • ประเภทคำ</small>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btnShuffle" title="สุ่ม (S)">🔀 สุ่ม</button>
+        <button class="btn" id="btnPrev" title="ก่อนหน้า (←)">⬅︎ ก่อนหน้า</button>
+        <button class="btn" id="btnNext" title="ถัดไป (→)">ถัดไป ➡︎</button>
+        <select id="filterPOS" title="กรองประเภทคำ">
+          <option value="all">ทั้งหมด (POS)</option>
+          <option value="noun">คำนาม (n.)</option>
+          <option value="verb">กริยา (v.)</option>
+          <option value="adj">คำวิเศษณ์/คุณศัพท์ (adj./adv.)</option>
+          <option value="pron">สรรพนาม (pron.)</option>
+          <option value="num">จำนวน (num.)</option>
+          <option value="mw">ลักษณนาม (mw.)</option>
+          <option value="prep">บุพบท (prep.)</option>
+        </select>
+        <label class="badge"><input type="checkbox" id="togglePinyin" checked> แสดงพินอิน</label>
+        <label class="badge"><input type="checkbox" id="toggleMeaning" checked> แสดงคำแปล</label>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="card">
+        <div class="chipbar">
+          <span class="chip" id="posTag">—</span>
+          <span class="chip">HSK 1</span>
+          <span class="chip" id="idx">1 / 1</span>
+        </div>
+        <div>
+          <div class="hanzi" id="hanzi">你</div>
+          <div class="pinyin" id="pinyin">nǐ</div>
+          <div class="meaning" id="meaning">คุณ</div>
+        </div>
+        <div>
+          <div class="toolbar">
+            <button class="btn btn-main" id="btnFlip" title="คว่ำ/หงาย (Space)">⟲ พลิกการ์ด</button>
+            <button class="btn btn-ghost" id="btnMarkKnown">✓ จำได้แล้ว</button>
+            <button class="btn btn-ghost" id="btnResetKnown">↺ รีเซ็ตที่จำได้</button>
+          </div>
+          <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+          <div class="footer">ปุ่มลัด: <span class="kbd">Space</span> พลิก • <span class="kbd">←/→</span> ก่อนหน้า/ถัดไป • <span class="kbd">S</span> สุ่ม</div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h3>รายการคำ (แตะเพื่อไปยังคำนั้น)</h3>
+        <div class="list" id="list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ====== Data (โหลดจาก data.json) ======
+    let DATA = [];
+
+    async function loadData() {
+      try {
+        const res = await fetch('data.json');
+        DATA = await res.json();
+      } catch (e) {
+        console.error('โหลด data.json ไม่สำเร็จ ใช้ข้อมูลสำรอง', e);
+        DATA = [
+          { zh:"你", py:"nǐ", th:"คุณ", pos:"pron" },
+          { zh:"我", py:"wǒ", th:"ฉัน/ผม", pos:"pron" },
+          { zh:"是", py:"shì", th:"เป็น/คือ/ใช่", pos:"verb" }
+        ];
+      }
+      render();
+    }
+
+    // ====== State ======
+    let index = 0;
+    let showFront = true; // front: Hanzi; back: pinyin+meaning
+    let known = new Set(JSON.parse(localStorage.getItem('knownHSK1') || '[]'));
+    let posFilter = 'all';
+
+    const $ = sel => document.querySelector(sel);
+    const card = $('#card');
+    const hanzi = $('#hanzi');
+    const pinyin = $('#pinyin');
+    const meaning = $('#meaning');
+    const posTag = $('#posTag');
+    const idx = $('#idx');
+    const list = $('#list');
+    const bar = $('#bar');
+
+    // ====== Speech Synthesis (อ่านออกเสียง) ======
+    let zhCNVoice = null;
+    function setVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      // Prefer a mainland Chinese voice. Fallback to any Chinese voice.
+      zhCNVoice = voices.find(v => v.lang === 'zh-CN') || voices.find(v => v.lang.toLowerCase().startsWith('zh'));
+    }
+    // The list of voices is loaded asynchronously. We listen for the event to populate our voice variable.
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = setVoice;
+    }
+    setVoice(); // Initial attempt
+
+    function speak(text, lang='zh-CN') {
+      if (!('speechSynthesis' in window)) return alert('เบราว์เซอร์ไม่รองรับการอ่านออกเสียง');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      // Use the pre-selected Chinese voice if available for consistency.
+      if (zhCNVoice) {
+        utter.voice = zhCNVoice;
+      }
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    function filtered() {
+      return DATA.filter(x => posFilter === 'all' ? true : x.pos === posFilter);
+    }
+
+    function setIndex(i) {
+      const arr = filtered();
+      if (arr.length === 0) return;
+      index = (i + arr.length) % arr.length;
+      render();
+    }
+
+    function render() {
+      const arr = filtered();
+      if (arr.length === 0) { hanzi.textContent='—'; pinyin.textContent=''; meaning.textContent=''; posTag.textContent=''; idx.textContent='0/0'; list.innerHTML=''; return; }
+      const item = arr[index];
+      hanzi.textContent = item.zh;
+      pinyin.textContent = item.py;
+      meaning.textContent = item.th;
+      pinyin.classList.toggle('hidden', !$('#togglePinyin').checked);
+      meaning.classList.toggle('hidden', !$('#toggleMeaning').checked);
+      posTag.textContent = labelPOS(item.pos);
+      idx.textContent = `${index + 1} / ${arr.length}`;
+      card.setAttribute('data-pos', item.pos);
+      buildList();
+      updateProgress();
+    }
+
+    function labelPOS(pos) {
+      return {
+        noun:'คำนาม (n.)', verb:'กริยา (v.)', adj:'คุณศัพท์/วิเศษณ์', pron:'สรรพนาม', num:'จำนวน (num.)', mw:'ลักษณนาม (mw.)', prep:'บุพบท', other:'คำช่วย/อื่นๆ'
+      }[pos] || pos;
+    }
+
+    function flip() {
+      showFront = !showFront;
+      pinyin.classList.toggle('hidden');
+      meaning.classList.toggle('hidden');
+    }
+
+    function buildList() {
+      const arr = filtered();
+      list.innerHTML = '';
+      arr.forEach((x, i) => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `<div class="small-zh">${x.zh}</div>
+                        <div class="small-py">${x.py}</div>
+                        <div class="small-th">${x.th}</div>`;
+        if (known.has(x.zh)) el.style.opacity = .5;
+        el.addEventListener('click', () => setIndex(i));
+        list.appendChild(el);
+      });
+    }
+
+    function updateProgress() {
+      const total = DATA.length;
+      const done = [...known].filter(zh => DATA.some(d => d.zh === zh)).length;
+      bar.style.width = `${total? (done / total) * 100 : 0}%`;
+    }
+
+    // ====== Events ======
+    $('#btnNext').addEventListener('click', () => setIndex(index + 1));
+    $('#btnPrev').addEventListener('click', () => setIndex(index - 1));
+    $('#btnShuffle').addEventListener('click', () => {
+      // Fisher–Yates บนสำเนา DATA เฉพาะลิสต์ปัจจุบัน
+      for (let i = DATA.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [DATA[i], DATA[j]] = [DATA[j], DATA[i]];
+      }
+      setIndex(0);
+    });
+
+    $('#btnFlip').addEventListener('click', flip);
+    $('#togglePinyin').addEventListener('change', render);
+    $('#toggleMeaning').addEventListener('change', render);
+
+    $('#btnMarkKnown').addEventListener('click', () => {
+      const item = filtered()[index];
+      known.add(item.zh);
+      localStorage.setItem('knownHSK1', JSON.stringify([...known]));
+      render();
+    });
+
+    $('#btnResetKnown').addEventListener('click', () => {
+      if (confirm('ล้างรายการ “จำได้แล้ว” ทั้งหมด?')) {
+        known.clear();
+        localStorage.removeItem('knownHSK1');
+        render();
+      }
+    });
+
+    $('#filterPOS').addEventListener('change', (e) => {
+      posFilter = e.target.value;
+      setIndex(0);
+    });
+
+    // ปุ่มอ่านเสียง
+    const ttsBar = document.createElement('div');
+    ttsBar.className = 'toolbar';
+    ttsBar.innerHTML = `
+      <button class="btn" id="btnSpeakZh">🔊 อ่านเสียงจีน</button>
+    
+    `;
+    card.appendChild(ttsBar);
+    setTimeout(() => {
+      document.getElementById('btnSpeakZh').addEventListener('click', () => speak(filtered()[index]?.zh || '', 'zh-CN'));
+      document.getElementById('btnSpeakPy').addEventListener('click', () => speak(filtered()[index]?.py || '', 'zh-CN'));
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); $('#btnNext').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); $('#btnPrev').click(); }
+      else if (e.key.toLowerCase() === 's') { e.preventDefault(); $('#btnShuffle').click(); }
+      else if (e.code === 'Space') { e.preventDefault(); $('#btnFlip').click(); }
+      else if (e.key.toLowerCase() === 'z') { e.preventDefault(); speak(filtered()[index]?.zh || ''); }
+    });
+
+    // Init
+    loadData();
+    render();
+  </script>
+</body>
+</html>
